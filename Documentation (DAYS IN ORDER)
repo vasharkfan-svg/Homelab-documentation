@@ -1,0 +1,170 @@
+Enjoy : ) 
+--START
+12/2/26
+
+Today i bought my main workstation for my homelab and optiplex 3070,
+i have my 16TB seagate external HDD to have storage for a NAS
+if id like to do that, i could also configure it to run as a host
+for all my audio books and photos.
+
+I also plan to buy a UPS to measure my power consumpotion
+as well as give my homelab a bit more juice
+just incase the power goes down.
+
+I also bought my switch for all the ports that i need,
+i may end up moving the router into my room if father lets me do that
+to have it all together, i then plan to build a rack for it when i can.
+
+Image
+
+---
+
+## 12/12/26
+
+**Carsea [きたかわ], — 12/12/2026 8:54 PM**
+
+12/12/26: i installed proxmox OS but i sturgled
+because i lacked the flash drive or moniter for the pc,
+after i got it set up i set up a static IP
+by chaning stuff in my gateway settings
+having my proxmox server have a DCHP ip therefore unchaning
+
+Now im trying to make sure that i can install debain
+but ive broken quite a lot of things,
+the proxmox OS didnt install smoothly, nether have debain
+and im currently trying to fix debain to work
+and boot into a VM i can acutally use
+
+---
+
+**Carsea [きたかわ], — 12/12/2026 9:05 PM**
+
+Fixed the debain,
+needed to reinstall the Grub manager
+beacuse it wouldnt boot
+
+---
+
+**Carsea [きたかわ], — 12/12/2026 9:37 PM**
+
+How to ssh into my debain/docker server:
+ssh puppy@100.88.214.5
+yes i named it puppy i know how clinical of me.
+set up tailscale into my proxmox server
+as well as my debain server that way i can connect into it
+without having to open up ports to the internet
+
+---
+
+**Carsea [きたかわ], — 12/12/2026 10:10 PM**
+
+if menu breaks partation drive as /dev/sda
+instead of numbering them if they dont work
+
+---
+
+## 12/14/26
+
+**Carsea [きたかわ], — 12/15/2026 8:29 AM**
+
+12/14/26: today i configured my seagate SSD to my proxmox server
+it was pretty easy to get it installed first on the actually server
+given that it was simply connecting the drive to the main tower
+and saying that i want it to be added as storage.
+
+the hard part that i spent a long time trouble shooting
+was connecting the storage over my VM’s
+and i was running into auto mounting issues when building it up.
+
+first i installed one program to realize that it handles
+only linux based formatted hard drives
+and since it is in the exfat formation then i can’t acutslly do anything about that,
+and then switch over to SMB.
+
+now SMB was easy to set up on the proxmox end of it
+but hard on the debain side of it.
+
+i became very aquaantrd with using the phrase
+sysetemctl something…. /mnt/seagate-share
+as that’s what i named the file in smb
+but the issue is that it wasn’t reading my auto mounts attenmpts in /etc/fstab
+
+and the fix for it was changing the configuration line at the bottom using nano
+which i learned how to use instead of using vim like i have been using,
+to add a check to see if the tailscale connection was running
+before trying to mount the hard drive,
+
+also i gave sudo privileges to my main user puppy on my debain server
+because it wasn’t working otherwise.
+
+that’s all for yesterday and i wrote this today
+because i finished up at 2 am
+after saying it was a simple fix which took two hours
+
+Image
+
+Also downloaded and setup my viewer on IOS through proxMobo
+which is cool so i can view what i’m doing on that end
+without needing to use a computer
+
+---
+
+## 12/17/26
+
+**Carsea [きたかわ], — 12/17/2026 12:49 AM**
+
+12/17/26Today we worked on reorganizing your Audiobookshelf server
+running on your Debian VM under Proxmox.
+
+We dealt with old library entries pointing to outdated audiobook paths,
+duplicate entries, and missing-file errors.
+
+You decided to stop trying to repair the old library
+and create a fresh library instead.
+
+We located your audiobook files under the Seagate drive's Books/Audio directory
+and confirmed that Audiobookshelf accesses them through the Docker path /audiobooks.
+
+We also discussed keeping the old library until the new one works
+so you don't accidentally lose listening progress or metadata.
+
+We then started expanding the setup so Audiobookshelf could access
+your entire Books folder, including Audio, Ebooks, and Manga,
+rather than just the audiobook folder.
+
+You changed your Docker Compose volume mapping to /mnt/books:/books
+and updated the Debian /etc/fstab Books share to use rw instead of read-only.
+
+We also started configuring uploads so other users can add books
+without deleting existing ones.
+
+However, we haven't finished verifying the Proxmox storage permissions,
+applying the new Docker configuration,
+or updating the Audiobookshelf library paths.
+
+The next step is to run cd /opt/audiobookshelf
+followed by docker compose up -d on the Debian VM,
+then verify that the new /books mount works before changing anything else.
+
+summary from chatgpt audio book files broke alot
+and i found the issue being that it was reading the path
+as simply just audio instead of the whole file
+
+took a long time like 9-1 am
+
+---
+
+**Carsea [きたかわ], — 12/17/2026 1:39 PM**
+
+no listening data was transefred
+but i have a backup on the orginal machine
+
+Image
+
+---
+
+**Carsea [きたかわ], — 12/17/2026 6:25 PM**
+
+fix uploading by changing the config for the files
+in my main SMB file in proxmox
+conflicting with my config files in my debain server.
