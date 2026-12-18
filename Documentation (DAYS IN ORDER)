@@ -169,3 +169,27 @@ Image
 fix uploading by changing the config for the files
 in my main SMB file in proxmox
 conflicting with my config files in my debain server.
+
+## 12/17/26
+
+**12/17/26:** Today we configured automatic startup across the homelab.
+
+Enabled Proxmox VM 100 autostart,
+verified Docker, Audiobookshelf, Tailscale, SSH, networking,
+and Samba boot settings,
+and added a systemd dependency so Samba waits
+for the Seagate drive to mount before starting.
+
+We also verified the Debian CIFS mounts
+for /mnt/books and /mnt/seagate-share.
+
+We attempted to configure Grafana Cloud remote logging through Alloy,
+but persistent HTTP 401 authentication errors
+led us to disable Alloy for now.
+
+We also finalized the next priorities:
+BIOS power recovery (postponed due to no monitor),
+RustDesk for backup remote access,
+UPS/NUT,
+Uptime Kuma,
+and Homarr as the central dashboard.
